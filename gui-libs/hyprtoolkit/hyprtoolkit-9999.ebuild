@@ -18,8 +18,3 @@ RDEPEND="
 "
 
 DEPEND="${RDEPEND}"
-
-pkg_setup() {
-        tc-check-min_ver gcc 15
-        tc-check-min_ver clang 19
-}

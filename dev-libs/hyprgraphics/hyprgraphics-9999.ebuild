@@ -7,11 +7,12 @@ EGIT_REPO_URI="https://github.com/hyprwm/hyprgraphics.git"
 LICENSE="GPL-3"
 SLOT="0"
 
-# Upstream states that the simpleWindow test is broken, see bug 936653
-RESTRICT="test"
 RDEPEND="
         media-libs/libjxl
         media-libs/libspng
+        media-libs/giflib
+        gui-libs/hyprtoolkit
+        dev-libs/hyprtoolkit-lua
 "
 DEPEND="${RDEPEND}"
 

@@ -5,21 +5,21 @@ inherit cmake toolchain-funcs git-r3
 DESCRIPTION="xdg-desktop-portal backend for Hyprland"
 HOMEPAGE="https://github.com/hyprwm/xdg-desktop-portal-hyprland"
 EGIT_REPO_URI="https://github.com/hyprwm/xdg-desktop-portal-hyprland.git"
-LICENSE="MIT"
+
 SLOT="0"
-IUSE="elogind systemd"
+IUSE="elogind systemd -test"
 REQUIRED_USE="?? ( elogind systemd )"
+RESTRICT="!test? ( test )"
 
 DEPEND="
         >=dev-cpp/sdbus-c++-2.0.0
         dev-libs/hyprlang:=
-        dev-libs/inih
         dev-libs/wayland
-        dev-qt/qtbase:6[gui,widgets]
-        dev-qt/qtwayland:6
         gui-libs/hyprutils:=
+        gui-libs/hyprtoolkit
         media-libs/mesa
-        >=media-video/pipewire-1.2.0:=
+        media-video/pipewire:=
+        sys-apps/util-linux
         x11-libs/libdrm
         || (
                 sys-libs/basu
@@ -34,14 +34,23 @@ RDEPEND="
 "
 
 BDEPEND="
-        dev-libs/hyprland-protocols
-        >=dev-libs/wayland-protocols-1.24
+        >=dev-libs/hyprland-protocols-0.8.0
+        >=dev-libs/wayland-protocols-1.39
         >=dev-util/hyprwayland-scanner-0.4.2
         virtual/pkgconfig
-        || ( >=sys-devel/gcc-14:* >=llvm-core/clang-17:* )
+        || ( >=sys-devel/gcc-16:* >=llvm-core/clang-19:* )
 "
 
 src_prepare() {
         sed -i "/add_compile_options(-O3)/d" "${S}/CMakeLists.txt" || die
         cmake_src_prepare
+}
+
+
+src_configure() {
+    local mycmakeargs=(
+        -DBUILD_TESTING=$(usex test)
+    )
+
+    cmake_src_configure
 }
