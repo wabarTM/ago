@@ -14,7 +14,7 @@ DEPEND="${RDEPEND}"
 
 src_configure() {
         local mycmakeargs=(
-                -DENABLE_LTO=NO
+                -DBUILD_TESTING=OFF
         )
 
         cmake_src_configure
